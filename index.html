@@ -625,7 +625,7 @@ document.addEventListener("click", async e => {
   const pc = b.closest("[data-post]");
   if (pc && b.dataset.act) {
     const id = pc.dataset.post, box = pc.querySelector(".editbox"), A = b.dataset.act;
-    if (A === "approve") return act(b, () => sb.rpc("decide_post", {p_post:id, p_action:"approve"}), "Approved. It will publish as scheduled.");
+    if (A === "approve") return act(b, () => sb.rpc("decide_post", {p_post:id, p_action:"approve"}), "Approved. It will post within the hour.");
     if (A === "stop") return act(b, () => sb.rpc("decide_post", {p_post:id, p_action:"stop"}), "Stopped. This post won't publish.");
     if (A === "edit") { box.hidden = false; box.querySelector("textarea").focus(); return; }
     if (A === "cancel") { box.hidden = true; return; }
